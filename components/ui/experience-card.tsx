@@ -10,6 +10,7 @@ type ExperienceCardProps = {
   startDate: string;
   endDate: string;
   slug: string;
+  isLast: boolean;
 };
 
 
@@ -19,7 +20,8 @@ const ExperienceCard = ({
   role,
   startDate,
   endDate,
-  slug
+  slug,
+  isLast,
 }: ExperienceCardProps) => {
   return (
     <Link
@@ -30,7 +32,7 @@ const ExperienceCard = ({
         <div className="flex flex-col justify-center items-center">
           <div className={`w-px h-3 ${id === 1 ? "bg-transparent" : "bg-muted-foreground/30"}`} />
           <div className={`${id === 1 ? "bg-muted-foreground" : "bg-muted-foreground/30"} rounded-full size-3 group-hover:bg-foreground transition-colors`} />
-          <div className={`w-px bg-muted-foreground/30 ${id === 3 ? "h-0" : "h-12"}`} />
+          <div className={`w-px bg-muted-foreground/30 ${isLast ? "h-0" : "h-12"}`} />
         </div>
         <div className="size-full">
           <h3>

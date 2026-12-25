@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "Divyam Sharma | Software Engineer",
   jobTitle: "Software Engineer",
   description:
-    "Divyam Sharma is a software engineer focused on backend systems, performance and developer tools, with internships at Mastercard, Lumyst and LeadExpo.",
+    "Divyam Sharma is a Software Dev Engineer - Test (SDET) at Amazon, focused on backend systems and developer tools. Previously interned at Mastercard and Lumyst.",
   // Production origin. Canonicals, sitemap and structured data build on it.
   url: "https://divyamsharma.vercel.app",
   knowsAbout: [

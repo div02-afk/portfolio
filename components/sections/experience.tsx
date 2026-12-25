@@ -22,6 +22,7 @@ export default async function Experience() {
               startDate={exp.metadata.startDate}
               endDate={exp.metadata.endDate}
               slug={exp.metadata.slug}
+              isLast={index === experiences.length - 1}
             />
           ))}
         </div>

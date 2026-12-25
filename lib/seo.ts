@@ -57,17 +57,30 @@ function toIsoMonth(value: string): string | undefined {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 }
 
-function employmentRole(experience: ExperienceMetadata) {
+/** Current jobs go under `worksFor`, past ones under `alumniOf`. */
+function employment(experiences: ExperienceMetadata[]) {
+  const isCurrent = (e: ExperienceMetadata) => e.endDate === "Present";
+  const roles = (
+    property: "worksFor" | "alumniOf",
+    entries: ExperienceMetadata[],
+  ) =>
+    entries.length > 0
+      ? entries.map((e) => ({
+          "@type": "OrganizationRole",
+          roleName: e.role,
+          startDate: toIsoMonth(e.startDate),
+          endDate: toIsoMonth(e.endDate),
+          [property]: {
+            "@type": "Organization",
+            name: e.company,
+            url: e.companyUrl,
+          },
+        }))
+      : undefined;
+
   return {
-    "@type": "OrganizationRole",
-    roleName: experience.role,
-    startDate: toIsoMonth(experience.startDate),
-    endDate: toIsoMonth(experience.endDate),
-    alumniOf: {
-      "@type": "Organization",
-      name: experience.company,
-      url: experience.companyUrl,
-    },
+    worksFor: roles("worksFor", experiences.filter(isCurrent)),
+    alumniOf: roles("alumniOf", experiences.filter((e) => !isCurrent(e))),
   };
 }
 
@@ -118,9 +131,7 @@ export function homeJsonLd() {
           image: absoluteUrl("/pfp.jpg"),
           sameAs: [github, linkedIn, twitter],
           knowsAbout: siteConfig.knowsAbout,
-          alumniOf: getAllExperiences().map(({ metadata }) =>
-            employmentRole(metadata),
-          ),
+          ...employment(getAllExperiences().map(({ metadata }) => metadata)),
         },
       },
       ...userData.projects.map(projectNode),
@@ -143,7 +154,7 @@ export function experienceJsonLd(experience: ExperienceMetadata) {
         description: experience.summary,
         inLanguage: "en",
         isPartOf: { "@id": WEBSITE_ID },
-        about: { ...personRef, alumniOf: employmentRole(experience) },
+        about: { ...personRef, ...employment([experience]) },
         author: { "@id": PERSON_ID },
       },
       {
