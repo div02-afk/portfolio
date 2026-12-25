@@ -20,10 +20,10 @@ export default function TextButton({
     textSize?: number;
 }) {
     const className =
-        "relative flex flex-row items-center justify-center group transition-all duration-150";
+        "relative flex w-fit flex-row items-center justify-center group transition-all duration-150";
 
     return (
-        <button className={className}>
+        <span className={className}>
             {contentButton(
                 children,
                 textSize,
@@ -33,7 +33,7 @@ export default function TextButton({
                 circleLeft,
                 circleRight
             )}
-        </button>
+        </span>
     );
 }
 
@@ -49,13 +49,13 @@ const contentButton = (
     const characters = text?.split("") || [];
 
     return (
-        <motion.div
+        <motion.span
             whileHover="hover"
             initial="initial"
-            className={`relative cursor-pointer py-2 ${overrideClassName}`}
+            className={`relative block cursor-pointer py-2 ${overrideClassName ?? ""}`}
         >
-            <div className="relative">
-                <motion.div
+            <span className="relative block">
+                <motion.span
                     className="relative overflow-hidden flex"
                     style={{
                         fontSize: `${textSize}px`,
@@ -69,11 +69,14 @@ const contentButton = (
                     >
                         {text}
                     </span>
-                    <div className="absolute top-0 left-0 flex">
+                    {/* The animated letters are drawn with CSS so the text is in the
+                        HTML once, not three times, for crawlers and screen readers. */}
+                    <span aria-hidden className="absolute top-0 left-0 flex">
                         {characters.map((char, index) => (
                             <motion.span
                                 key={`white-${index}`}
-                                className="text-foreground"
+                                data-char={char === " " ? "\u00A0" : char}
+                                className="text-foreground before:content-[attr(data-char)]"
                                 variants={{
                                     initial: { y: 0 },
                                     hover: { y: -textSize - 2 },
@@ -84,16 +87,15 @@ const contentButton = (
                                     damping: 25,
                                     delay: index * 0.01,
                                 }}
-                            >
-                                {char === " " ? "\u00A0" : char}
-                            </motion.span>
+                            />
                         ))}
-                    </div>
-                    <div className="absolute top-0 left-0 flex">
+                    </span>
+                    <span aria-hidden className="absolute top-0 left-0 flex">
                         {characters.map((char, index) => (
                             <motion.span
                                 key={`black-${index}`}
-                                className="text-primary"
+                                data-char={char === " " ? "\u00A0" : char}
+                                className="text-primary before:content-[attr(data-char)]"
                                 variants={{
                                     initial: { y: textSize },
                                     hover: { y: 0 },
@@ -104,13 +106,11 @@ const contentButton = (
                                     damping: 25,
                                     delay: index * 0.01,
                                 }}
-                            >
-                                {char === " " ? "\u00A0" : char}
-                            </motion.span>
+                            />
                         ))}
-                    </div>
-                </motion.div>
-            </div>
-        </motion.div>
+                    </span>
+                </motion.span>
+            </span>
+        </motion.span>
     );
 };

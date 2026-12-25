@@ -28,13 +28,15 @@ const ProjectCard = ({
     <div className="flex flex-col justify-between gap-1 rounded-2xl bg-card-foreground/[1%] hover:bg-card-foreground/[0%] shadow-xs transition-all border border-border border-dashed p-2 sm:p-4">
       <Image
         src={imageSrc || "/projects/default.webp"}
-        alt={title}
+        alt={`Screenshot of ${title}`}
         width={600}
         height={600}
         className="w-full h-[11rem] object-cover object-top rounded-md"
       />
       <span className="inline-flex justify-start items-center -mb-2 gap-2">
-        <TextButton text={title} textSize={18} uppercase="capitalize" />
+        <h3>
+          <TextButton text={title} textSize={18} uppercase="capitalize" />
+        </h3>
         {working && (
           <span className="ml-2 text-xs text-foreground border border-blue-400/20 bg-blue-100 dark:bg-blue-400/30 transition-all rounded-md px-2 py-0.5">
             WIP
@@ -71,6 +73,7 @@ const ProjectCard = ({
             target="_blank"
             rel="noopener noreferrer"
             className="text-muted-foreground hover:text-foreground transition-all"
+            aria-label={`${title} on GitHub`}
           >
             <GithubIcon />
           </Link>

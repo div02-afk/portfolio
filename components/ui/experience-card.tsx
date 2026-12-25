@@ -33,7 +33,9 @@ const ExperienceCard = ({
           <div className={`w-px bg-muted-foreground/30 ${id === 3 ? "h-0" : "h-12"}`} />
         </div>
         <div className="size-full">
-          <TextButton text={role} textSize={16} uppercase="capitalize" />
+          <h3>
+            <TextButton text={role} textSize={16} uppercase="capitalize" />
+          </h3>
           <div className="flex w-full justify-between items-center">
             <p className="text-sm text-muted-foreground w-25 group-hover:text-foreground transition-colors">
               {companyName}</p>

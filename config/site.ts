@@ -1,7 +1,24 @@
 export const siteConfig = {
   name: "Divyam Sharma",
-  description: "A software engineer who codes and designs with purpose.",
-  url: "hmm",
+  title: "Divyam Sharma | Software Engineer",
+  jobTitle: "Software Engineer",
+  description:
+    "Divyam Sharma is a software engineer focused on backend systems, performance and developer tools, with internships at Mastercard, Lumyst and LeadExpo.",
+  // Production origin. Canonicals, sitemap and structured data build on it.
+  url: "https://divyamsharma.vercel.app",
+  knowsAbout: [
+    "Backend development",
+    "Distributed systems",
+    "Performance optimization",
+    "Go",
+    "Rust",
+    "TypeScript",
+    "Node.js",
+    "React",
+    "Spring Boot",
+    "PostgreSQL",
+    "Redis",
+  ],
 
   // Personal Information
   author: {

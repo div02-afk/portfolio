@@ -6,26 +6,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: siteConfig.name,
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.description,
-  icons: {
-    icon: "/pfp.png",
-  },
-  openGraph: {
-    title: siteConfig.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    images: [
-      {
-        url: "/openGraph.png?v=2",
-      },
-    ],
-  },
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  robots: { "max-image-preview": "large" },
+  // Title, description and image fall back to each page's Open Graph values.
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    images: ["/openGraph.png?v=2"],
+    creator: siteConfig.author.twitter,
   },
 };
 

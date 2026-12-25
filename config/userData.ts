@@ -35,6 +35,7 @@ export interface LastUpdated {
 export interface UserData {
   personalInfo: PersonalInfo;
   about: string;
+  summary: string;
   experience: Experience[];
   projects: Project[];
   lastUpdated: LastUpdated;
@@ -50,7 +51,9 @@ const userData: UserData = {
     linkedIn: "https://www.linkedin.com/in/sharma-divyam/",
   },
   about:
-"Hello, I'm Divyam.\n I build scalable, reliable software and continuously improve by exploring new technologies and ideas.",
+"Hello, I'm Divyam Sharma.\n I build scalable, reliable software and continuously improve by exploring new technologies and ideas.",
+  summary:
+    "I'm a software engineer focused on backend systems, performance and developer tools. I've interned at Lumyst, Mastercard and LeadExpo, and built projects like a distributed task queue in Go and Redis and a search CLI in Rust.",
   experience: [
     {
       id: 1,
@@ -126,7 +129,7 @@ const userData: UserData = {
       working: false,
     },
     {
-      title: "simple Search",
+      title: "Simple Search",
       description:
         "Rust CLI that performs Google Custom Search queries, optionally summarizes results with Gemini, and supports Pirate Bay scraping.",
       tags: ["RUST", "TOKIO", "REQWEST", "CLAP", "HEADLESS CHROME"],
@@ -138,7 +141,7 @@ const userData: UserData = {
       working: false,
     },
     {
-      title: "simple Share",
+      title: "Simple Share",
       description:
         "Peer-to-peer file sharing app using WebRTC, multi-connection splitting, and a lightweight Socket.IO signaling server.",
       tags: [

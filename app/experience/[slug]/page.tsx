@@ -1,17 +1,43 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { notFound } from 'next/navigation'
 import { getExperienceBySlug, getAllExperiences } from '@/lib/experience'
+import { experienceJsonLd, experiencePath, pageMetadata } from '@/lib/seo'
+import JsonLd from '@/components/json-ld'
 import Header from '@/components/sections/header'
 import Footer from '@/components/sections/footer'
 import LinesBG from '@/components/ui/lines-bg'
 import { ProgressiveBlur } from '@/components/ui/progressive-blur'
 import Link from 'next/link'
+import type { Metadata } from 'next'
 
 export async function generateStaticParams() {
   const experiences = getAllExperiences()
   return experiences.map((exp) => ({
     slug: exp.metadata.slug,
   }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const experience = getExperienceBySlug(slug)
+  if (!experience) return {}
+
+  const { role, company, summary, startDate, endDate } = experience.metadata
+  const title = `${role} at ${company}`
+
+  return {
+    title,
+    ...pageMetadata({
+      path: experiencePath(slug),
+      title,
+      description: summary ?? `${title}, ${startDate} – ${endDate}.`,
+      type: 'article',
+    }),
+  }
 }
 
 export default async function ExperiencePage({
@@ -30,6 +56,7 @@ export default async function ExperiencePage({
 
   return (
     <div className="flex flex-col h-full lg:max-w-4xl min-h-screen overflow-clip mx-auto">
+      <JsonLd data={experienceJsonLd(metadata)} />
       <ProgressiveBlur
         className="pointer-events-none z-500 fixed bottom-0 w-full h-20"
         direction="bottom"
@@ -37,7 +64,7 @@ export default async function ExperiencePage({
       />
       <Header />
       
-      <div className="border-b border-border border-dashed pt-12 grow">
+      <main className="border-b border-border border-dashed pt-12 grow">
         <div className="xl:border-x border-border border-dashed p-4 md:p-8 w-full mx-auto">
           {/* Back link */}
           <Link href="/" className="inline-block mb-12 text-muted-foreground hover:text-foreground transition-colors hover:underline hover:underline-offset-4 decoration-border decoration-dashed">
@@ -68,6 +95,10 @@ export default async function ExperiencePage({
               )}
             </div>
             
+            {metadata.summary && (
+              <p className="text-muted-foreground">{metadata.summary}</p>
+            )}
+
             {/* Optional tags */}
             {metadata.tags && metadata.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 pt-4">
@@ -94,7 +125,7 @@ export default async function ExperiencePage({
             <MDXRemote source={content} />
           </article>
         </div>
-      </div>
+      </main>
       
       <LinesBG />
       <Footer />
