@@ -82,6 +82,17 @@ const userData: UserData = {
   ],
   projects: [
     {
+      title: "native-threads",
+      description:
+        "A Node.js addon that runs TypeScript functions on real OS threads. Compiles them to native code, with shared memory and locks.",
+      tags: ["TYPESCRIPT", "NODE.JS", "C++", "N-API", "MULTITHREADING"],
+      Livelink: "https://www.npmjs.com/package/native-threads",
+      gitHubLink: "https://github.com/div02-afk/native-threads",
+      imageSrc: "/projects/native-threads.webp",
+      date: "DEC 2026",
+      working: false,
+    },
+    {
       title:"Task-Queue",
       description: "A distributed task queue system built with go and redis, designed for performance, isolation and scalability.",
       tags: ["GO", "REDIS", "DOCKER", "WASM"],
